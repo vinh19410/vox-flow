@@ -223,7 +223,7 @@ export function ExamScreen() {
             <h1 className="mt-4 text-2xl font-bold tracking-tight">
               {session.quotaBlock === "GLOBAL_CAP_REACHED"
                 ? "Hệ thống tạm hết suất miễn phí hôm nay"
-                : "Bạn đã dùng hết điểm miễn phí hôm nay"}
+                : "Bạn đã dùng hết credit miễn phí hôm nay"}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-white/75">
               {getQuotaErrorMessage(session.quotaBlock, "start")}

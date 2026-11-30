@@ -114,4 +114,23 @@ describe("TopicCard", () => {
     expect(bandBadge.parentElement?.classList.contains("min-h-7")).toBe(true);
     expect(screen.queryByText("Luyện →")).toBeNull();
   });
+
+  it("displays credit cost badges for p23 and p1 without 'điểm'", () => {
+    const { rerender } = render(
+      <TopicCard topic={baseTopic} saved={false} onOpen={vi.fn()} onToggleSave={vi.fn()} />,
+    );
+    expect(screen.getByText("2 credit")).toBeTruthy();
+    expect(screen.queryByText(/điểm/i)).toBeNull();
+
+    rerender(
+      <TopicCard
+        topic={{ ...baseTopic, kind: "p1" }}
+        saved={false}
+        onOpen={vi.fn()}
+        onToggleSave={vi.fn()}
+      />,
+    );
+    expect(screen.getByText("1 credit")).toBeTruthy();
+    expect(screen.queryByText(/điểm/i)).toBeNull();
+  });
 });

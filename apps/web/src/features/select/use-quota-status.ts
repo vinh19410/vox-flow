@@ -15,7 +15,7 @@ export const GLOBAL_CAP_NEUTRAL_MESSAGE =
   "Hạn mức miễn phí toàn hệ thống hôm nay đã tạm đầy. Đặt lại lúc 00:00 (giờ Việt Nam).";
 
 export const QUOTA_EXCEEDED_MESSAGE =
-  "Bạn đã dùng hết 3/3 điểm miễn phí hôm nay. Đặt lại lúc 00:00 (giờ Việt Nam).";
+  "Bạn đã dùng hết 3/3 credit miễn phí hôm nay. Đặt lại lúc 00:00 (giờ Việt Nam).";
 
 export const QUOTA_SUBMIT_CAP_MESSAGE =
   "Hạn mức miễn phí hôm nay đã chạm trần khi nộp bài. Bản ghi âm của bạn vẫn được giữ nguyên — vui lòng nộp lại sau 00:00 (giờ Việt Nam) hoặc nâng cấp gói trả phí.";
@@ -200,7 +200,7 @@ export function getQuotaErrorMessage(
       return QUOTA_SUBMIT_CAP_MESSAGE;
     }
     if (context === "retry") {
-      return "Hạn mức miễn phí toàn hệ thống hôm nay đã tạm đầy nên chưa thể chấm lại. Điểm miễn phí (nếu còn trong hạn mức hoàn 3 lần/ngày) được hoàn tự động; vui lòng thử lại sau 00:00 (giờ Việt Nam) hoặc nâng cấp gói trả phí.";
+      return "Hạn mức miễn phí toàn hệ thống hôm nay đã tạm đầy nên chưa thể chấm lại. Credit miễn phí (nếu còn trong hạn mức hoàn 3 lần/ngày) được hoàn tự động; vui lòng thử lại sau 00:00 (giờ Việt Nam) hoặc nâng cấp gói trả phí.";
     }
     return GLOBAL_CAP_NEUTRAL_MESSAGE;
   }
@@ -209,9 +209,9 @@ export function getQuotaErrorMessage(
     case "submit":
       return QUOTA_SUBMIT_CAP_MESSAGE;
     case "retry":
-      return "Bạn không đủ điểm miễn phí hôm nay để chấm lại bài này. Điểm sẽ đặt lại lúc 00:00 (giờ Việt Nam).";
+      return "Bạn không đủ credit miễn phí hôm nay để chấm lại bài này. Credit sẽ đặt lại lúc 00:00 (giờ Việt Nam).";
     case "retake":
-      return "Bạn đã dùng hết 3/3 điểm miễn phí hôm nay (lần luyện lại thứ 2 trở đi tính 1 điểm). Đặt lại lúc 00:00 (giờ Việt Nam).";
+      return "Bạn đã dùng hết 3/3 credit miễn phí hôm nay (lần luyện lại thứ 2 trở đi tính 1 credit). Đặt lại lúc 00:00 (giờ Việt Nam).";
     case "start":
     default:
       return QUOTA_EXCEEDED_MESSAGE;

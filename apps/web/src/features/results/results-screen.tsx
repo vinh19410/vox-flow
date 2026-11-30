@@ -210,7 +210,7 @@ export function ResultsScreen({
               size="lg"
               icon={TriangleAlert}
               title="Chấm điểm chưa thành công"
-              description="Bài thi của bạn vẫn được lưu đầy đủ (điểm miễn phí trong ngày sẽ tự động hoàn lại nếu còn hạn mức), bạn có thể chấm lại ngay."
+              description="Bài thi của bạn vẫn được lưu đầy đủ (credit miễn phí trong ngày sẽ tự động hoàn lại nếu còn hạn mức), bạn có thể chấm lại ngay."
               action={{ label: retrying ? "Đang gửi yêu cầu…" : "Chấm lại", onClick: () => void retryScoring(), disabled: retrying }}
               secondaryAction={{ label: "Về trang chủ", onClick: () => go("dashboard"), variant: "outline" }}
             />
@@ -563,7 +563,7 @@ export function ResultsScreen({
           <div className="font-bold">Luyện lại câu yếu nhất</div>
           <div className="text-sm text-ink-2">Thực hành nói lại câu yếu nhất để so sánh band trước và sau.</div>
           <div className="mt-1 text-xs text-subtle">
-            Miễn phí 0 điểm cho lần luyện lại đầu tiên của bài · từ lần thứ 2 tính 1 điểm
+            Miễn phí 0 credit cho lần luyện lại đầu tiên của bài · từ lần thứ 2 tính 1 credit
           </div>
           {retakeError && (
             <div role="alert" className="mt-2 text-xs font-medium text-bad">

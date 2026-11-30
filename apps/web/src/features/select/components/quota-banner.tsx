@@ -35,12 +35,12 @@ export function QuotaBanner({ className }: QuotaBannerProps) {
         <div className="flex items-center gap-2 font-semibold">
           <Crown size={16} />
           <span>
-            Gói {sub.planName} · Còn {sub.pointsRemaining}/{sub.planPointsTotal} điểm · hết hạn {formatExpiryShort(sub.expiresAtMs)}
+            Gói {sub.planName} · Còn {sub.pointsRemaining}/{sub.planPointsTotal} credit · hết hạn {formatExpiryShort(sub.expiresAtMs)}
           </span>
         </div>
         <span className="text-xs text-good/90">
           {sub.pointsRemaining < 3 && status.globalCapReached
-            ? "Các bài vượt số điểm gói sẽ dùng mức miễn phí (tạm chờ trần hệ thống)"
+            ? "Các bài vượt số credit gói sẽ dùng mức miễn phí (tạm chờ trần hệ thống)"
             : "Không áp dụng trần ngày hay trần hệ thống"}
         </span>
       </div>
@@ -62,11 +62,11 @@ export function QuotaBanner({ className }: QuotaBannerProps) {
           <div>
             <div className="font-semibold">
               {isExhaustedSub
-                ? `Đã dùng hết điểm gói, đang dùng mức miễn phí · ${GLOBAL_CAP_NEUTRAL_MESSAGE}`
+                ? `Đã dùng hết credit gói, đang dùng mức miễn phí · ${GLOBAL_CAP_NEUTRAL_MESSAGE}`
                 : GLOBAL_CAP_NEUTRAL_MESSAGE}
             </div>
             <div className="mt-0.5 text-xs text-ink-2">
-              Hạn mức cá nhân của bạn: Còn {status.remainingPoints}/{status.dailyLimit} điểm hôm nay · Đặt lại lúc 00:00 (giờ Việt Nam)
+              Hạn mức cá nhân của bạn: Còn {status.remainingPoints}/{status.dailyLimit} credit hôm nay · Đặt lại lúc 00:00 (giờ Việt Nam)
             </div>
           </div>
         </div>
@@ -92,11 +92,11 @@ export function QuotaBanner({ className }: QuotaBannerProps) {
           <div>
             <div className="font-semibold">
               {isExhaustedSub
-                ? `Đã dùng hết điểm gói, đang dùng mức miễn phí · Còn 0/${status.dailyLimit} điểm hôm nay`
-                : `Còn 0/${status.dailyLimit} điểm hôm nay · Đặt lại lúc 00:00 (giờ Việt Nam)`}
+                ? `Đã dùng hết credit gói, đang dùng mức miễn phí · Còn 0/${status.dailyLimit} credit hôm nay`
+                : `Còn 0/${status.dailyLimit} credit hôm nay · Đặt lại lúc 00:00 (giờ Việt Nam)`}
             </div>
             <div className="mt-0.5 text-xs text-ink-2">
-              Lần luyện lại câu yếu đầu tiên của mỗi bài vẫn miễn phí (0 điểm).
+              Lần luyện lại câu yếu đầu tiên của mỗi bài vẫn miễn phí (0 credit).
             </div>
           </div>
         </div>
@@ -122,8 +122,8 @@ export function QuotaBanner({ className }: QuotaBannerProps) {
         <div>
           <span className="font-semibold text-ink">
             {isExhaustedSub
-              ? `Đã dùng hết điểm gói, đang dùng mức miễn phí (${status.remainingPoints}/${status.dailyLimit} điểm hôm nay)`
-              : `Còn ${status.remainingPoints}/${status.dailyLimit} điểm hôm nay`}
+              ? `Đã dùng hết credit gói, đang dùng mức miễn phí (${status.remainingPoints}/${status.dailyLimit} credit hôm nay)`
+              : `Còn ${status.remainingPoints}/${status.dailyLimit} credit hôm nay`}
           </span>
           {status.remainingPoints < 3 && (
             <span className="ml-2 text-xs text-ink-2">· Đủ cho Part lẻ hoặc Forecast</span>

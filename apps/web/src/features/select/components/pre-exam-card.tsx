@@ -19,7 +19,7 @@ export function PreExamCard() {
 
   const blockedMessage = !check.allowed && check.reason
     ? check.reason === "QUOTA_EXCEEDED" && (quota.status?.remainingPoints ?? 0) > 0
-      ? `Chế độ này cần ${check.cost} điểm (bạn còn ${quota.status?.remainingPoints ?? 0}/${quota.status?.dailyLimit ?? 3} điểm hôm nay). Hãy chọn Part lẻ hoặc nâng cấp gói trả phí.`
+      ? `Chế độ này cần ${check.cost} credit (bạn còn ${quota.status?.remainingPoints ?? 0}/${quota.status?.dailyLimit ?? 3} credit hôm nay). Hãy chọn Part lẻ hoặc nâng cấp gói trả phí.`
       : getQuotaErrorMessage(check.reason, "start")
     : null;
 
@@ -45,8 +45,8 @@ export function PreExamCard() {
 
       {showQuotaCost && (
         <div className="mt-4 text-xs text-subtle">
-          Chi phí lượt thi này: <span className="font-mono font-semibold text-ink">{check.cost} điểm</span>
-          {usesPackagePoints ? " · Trừ vào điểm gói" : " · Đặt lại lúc 00:00 (giờ Việt Nam)"}
+          Chi phí lượt thi này: <span className="font-mono font-semibold text-ink">{check.cost} credit</span>
+          {usesPackagePoints ? " · Trừ vào credit gói" : " · Đặt lại lúc 00:00 (giờ Việt Nam)"}
         </div>
       )}
 
