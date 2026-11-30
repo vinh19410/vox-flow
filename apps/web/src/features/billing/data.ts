@@ -23,7 +23,7 @@ export const PLANS: Plan[] = [
     price: 99000,
     unit: "/ tuần",
     points: 48,
-    perks: ["48 credit trong 7 ngày (không trần ngày)", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Báo lỗi chấm ưu tiên"],
+    perks: ["48 credit trong 7 ngày", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Báo lỗi chấm ưu tiên"],
   },
   {
     id: "exam",
@@ -40,6 +40,6 @@ export const PLANS: Plan[] = [
     price: 249000,
     unit: "/ tháng",
     points: 120,
-    perks: ["120 credit trong 30 ngày (không trần ngày)", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Cộng dồn credit & ngày khi mua thêm"],
+    perks: ["120 credit trong 30 ngày", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Cộng dồn credit & ngày khi mua thêm"],
   },
 ];

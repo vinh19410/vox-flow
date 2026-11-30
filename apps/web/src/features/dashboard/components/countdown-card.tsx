@@ -2,7 +2,6 @@ import { CalendarDays } from "lucide-react";
 
 import { Card } from "@/components/ds/card";
 import { useApp } from "@/features/app-state/types";
-import { cx } from "@/lib/cx";
 import { daysUntil } from "@/lib/format";
 
 export function CountdownCard({ examDate }: { examDate: string | null }) {
@@ -32,7 +31,6 @@ export function CountdownCard({ examDate }: { examDate: string | null }) {
                 <span key={i} className="h-2 rounded-full bg-paper-2" />
               ))}
             </div>
-            <div className="mt-2 text-xs text-subtle">Duy trì đều đặn để đạt mục tiêu</div>
           </div>
         </>
       ) : (

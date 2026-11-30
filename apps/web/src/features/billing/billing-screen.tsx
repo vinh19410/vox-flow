@@ -62,7 +62,6 @@ export function BillingScreen() {
       <PageHead
         eyebrow="S22–S24"
         title="Gói & thanh toán"
-        sub="Trả theo ngày thi hoặc theo lượt. Không tự gia hạn ngầm, không cần nhắn tin xác nhận chuyển khoản."
       />
 
       <Card className="mb-8 flex min-w-0 flex-wrap items-center gap-6 p-5 sm:p-6">
@@ -145,7 +144,6 @@ export function BillingScreen() {
             size="sm"
             icon={Receipt}
             title="Chưa có biên nhận nào"
-            description="Lịch sử các biên nhận thanh toán gói luyện thi sẽ được lưu trữ tại đây."
           />
         </Card>
       )}

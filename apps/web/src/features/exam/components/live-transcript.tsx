@@ -15,9 +15,6 @@ export function LiveTranscript({ phase, ans }: LiveTranscriptProps) {
           <span className="inline-block h-2 w-2 animate-ping rounded-full bg-brand" />
           <span>Giám khảo AI đang phân tích câu trả lời…</span>
         </div>
-        <p className="mt-3 text-sm text-white/60">
-          Hệ thống đang chuẩn bị câu hỏi nối tiếp bám sát ý tưởng bạn vừa chia sẻ.
-        </p>
       </div>
     );
   }

@@ -165,9 +165,10 @@ describe("LandingScreen", () => {
       screen.getByText(/Mỗi ngày 3 credit miễn phí: Full Test 3 credit, mỗi Part 1 credit/),
     ).toBeTruthy();
 
-    expect(screen.getByText("48 credit trong 7 ngày (không trần ngày)")).toBeTruthy();
+    expect(screen.getByText("48 credit trong 7 ngày")).toBeTruthy();
     expect(screen.getByText("180 credit đến hết ngày thi (tối đa 60 ngày)")).toBeTruthy();
     expect(screen.getByText("Dùng theo mức 3 credit miễn phí/ngày")).toBeTruthy();
+    expect(screen.queryByText(/trần ngày/i)).toBeNull();
     expect(screen.queryByText(/điểm thi/i)).toBeNull();
 
     expect(screen.queryByText(/mọi lượt/i)).toBeNull();

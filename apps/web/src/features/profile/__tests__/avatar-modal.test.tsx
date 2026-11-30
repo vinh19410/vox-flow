@@ -19,6 +19,7 @@ describe("AvatarModal", () => {
     );
 
     expect(screen.getByText("Chọn ảnh đại diện")).toBeTruthy();
+    expect(screen.queryByText(/cá nhân hóa/i)).toBeNull();
     expect(screen.getByText("Mẫu có sẵn")).toBeTruthy();
     expect(screen.getByText("Tải ảnh lên")).toBeTruthy();
     expect(screen.getByText("Link URL")).toBeTruthy();

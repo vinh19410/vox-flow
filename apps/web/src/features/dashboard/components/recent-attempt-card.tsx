@@ -20,7 +20,6 @@ export function RecentAttemptCard({ attempts }: { attempts: Attempt[] }) {
           size="sm"
           icon={Mic}
           title="Chưa có bài thi nào"
-          description="Bắt đầu bài thi thử đầu tiên để ghi nhận điểm số và lịch sử."
           action={{
             label: "Thi thử ngay",
             onClick: () => go("select"),

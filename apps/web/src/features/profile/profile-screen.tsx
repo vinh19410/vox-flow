@@ -169,7 +169,6 @@ export function ProfileScreen() {
       <PageHead
         eyebrow="TÀI KHOẢN HỌC VIÊN"
         title="Hồ sơ cá nhân"
-        sub="Quản lý thông tin định danh, mục tiêu luyện thi IELTS và gói dịch vụ của bạn."
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -181,12 +180,7 @@ export function ProfileScreen() {
               <div className="grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand">
                 <User size={20} />
               </div>
-              <div>
-                <h2 className="text-lg font-bold">Thông tin cá nhân</h2>
-                <p className="text-xs text-subtle">
-                  Tên hiển thị và ảnh đại diện xuất hiện trên bài thi & bảng điểm
-                </p>
-              </div>
+              <h2 className="text-lg font-bold">Thông tin cá nhân</h2>
             </div>
 
             <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:items-start">
@@ -275,12 +269,7 @@ export function ProfileScreen() {
               <div className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
                 <Target size={20} />
               </div>
-              <div>
-                <h2 className="text-lg font-bold">Mục tiêu luyện thi IELTS</h2>
-                <p className="text-xs text-subtle">
-                  Hệ thống dùng band mục tiêu để đo lường độ lệch và gợi ý bài tập trọng tâm
-                </p>
-              </div>
+              <h2 className="text-lg font-bold">Mục tiêu luyện thi IELTS</h2>
             </div>
 
             {goalError && (
@@ -352,10 +341,7 @@ export function ProfileScreen() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-line pt-4">
-                <p className="text-xs text-subtle">
-                  Cập nhật lộ trình bất kỳ lúc nào để thuật toán AI bám sát tiến độ
-                </p>
+              <div className="flex items-center justify-end border-t border-line pt-4">
                 <Button
                   size="sm"
                   onClick={handleSaveGoal}
@@ -433,12 +419,7 @@ export function ProfileScreen() {
               <div className="grid h-10 w-10 place-items-center rounded-xl bg-ink/5 text-ink">
                 <ShieldCheck size={20} />
               </div>
-              <div>
-                <h3 className="text-lg font-bold">Tài khoản & Phiên</h3>
-                <p className="text-xs text-subtle">
-                  Thông tin phiên làm việc và bảo mật
-                </p>
-              </div>
+              <h3 className="text-lg font-bold">Tài khoản & Phiên</h3>
             </div>
 
             <div className="mt-4 divide-y divide-line rounded-2xl border border-line bg-paper/30">

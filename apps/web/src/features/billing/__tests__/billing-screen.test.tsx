@@ -74,6 +74,8 @@ describe("BillingScreen credit terminology", () => {
     expect(
       screen.getByText("Credit chưa dùng hết sẽ mất khi gói hết hạn; mua thêm gói sẽ được cộng dồn ngày và credit."),
     ).toBeTruthy();
+    expect(screen.queryByText(/không tự gia hạn ngầm/i)).toBeNull();
+    expect(screen.queryByText(/Lịch sử các biên nhận thanh toán/i)).toBeNull();
     expect(screen.queryByText(/điểm thi|điểm gói|điểm miễn phí|điểm luyện thi/i)).toBeNull();
   });
 
