@@ -292,10 +292,10 @@ describe("Select & Forecast quota transparency and gating", () => {
     mockMatchMedia(false);
     renderWithQuota(<SelectScreen />, makeQuotaStatus({ remainingPoints: 3 }));
 
-    expect(screen.getByTestId("quota-banner").textContent).toContain("Còn 3/3 điểm hôm nay");
+    expect(screen.getByTestId("quota-banner").textContent).toContain("Còn 3/3 credit hôm nay");
     expect(screen.getByTestId("quota-banner").textContent).toContain("Đặt lại lúc 00:00 (giờ Việt Nam)");
-    expect(within(screen.getByRole("button", { name: /Full Test/ })).getByText("3 điểm")).toBeTruthy();
-    expect(screen.getAllByText("1 điểm")).toHaveLength(3);
+    expect(within(screen.getByRole("button", { name: /Full Test/ })).getByText("3 credit")).toBeTruthy();
+    expect(screen.getAllByText("1 credit")).toHaveLength(3);
 
     const startBtn = screen.getByRole("button", { name: /Đồng ý ghi âm & bắt đầu/ }) as HTMLButtonElement;
     expect(startBtn.disabled).toBe(false);
@@ -308,7 +308,7 @@ describe("Select & Forecast quota transparency and gating", () => {
     expect(h.set).toHaveBeenCalledWith({ mode: "p1" });
     const fullCard = screen.getByRole("button", { name: /Full Test/ });
     expect(fullCard.className).toContain("opacity-60");
-    expect(within(fullCard).getByText("Không đủ điểm")).toBeTruthy();
+    expect(within(fullCard).getByText("Không đủ credit")).toBeTruthy();
 
     // Forecast Part 2&3 topic needs 2 pts -> allowed at 2 pts, blocked at 1 pt.
     h.unmount();
@@ -324,7 +324,11 @@ describe("Select & Forecast quota transparency and gating", () => {
       />,
       makeQuotaStatus({ remainingPoints: 1 }),
     );
-    expect(screen.getByText("2 điểm")).toBeTruthy();
+    expect(screen.getByText("2 credit")).toBeTruthy();
+    expect(screen.getAllByText("1 credit").length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getByTestId("forecast-modal-quota-alert").textContent,
+    ).toContain("Luyện cả chủ đề này cần 2 credit (bạn còn 1/3 credit hôm nay)");
     const startTopicBtn = screen.getByRole("button", { name: /Luyện chủ đề này/ }) as HTMLButtonElement;
     expect(startTopicBtn.disabled).toBe(true);
     const singleQBtn = screen.getByRole("button", { name: /Luyện câu này/ }) as HTMLButtonElement;
@@ -338,7 +342,7 @@ describe("Select & Forecast quota transparency and gating", () => {
 
     const banner = screen.getByTestId("quota-banner");
     expect(banner.getAttribute("role")).toBe("alert");
-    expect(banner.textContent).toContain("Còn 0/3 điểm hôm nay");
+    expect(banner.textContent).toContain("Còn 0/3 credit hôm nay");
 
     const startBtn = screen.getByRole("button", { name: /Đồng ý ghi âm & bắt đầu/ }) as HTMLButtonElement;
     expect(startBtn.disabled).toBe(true);
@@ -385,9 +389,10 @@ describe("Select & Forecast quota transparency and gating", () => {
       }),
     );
 
-    expect(screen.getByTestId("quota-banner").textContent).toContain("Gói 7 ngày · Còn 45/48 điểm · hết hạn");
+    expect(screen.getByTestId("quota-banner").textContent).toContain("Gói 7 ngày · Còn 45/48 credit · hết hạn");
     expect(screen.queryByText("Không giới hạn")).toBeNull();
-    expect(screen.getAllByText("3 điểm").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("3 credit").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/Trừ vào credit gói/)).toBeTruthy();
     const startBtn = screen.getByRole("button", { name: /Đồng ý ghi âm & bắt đầu/ }) as HTMLButtonElement;
     expect(startBtn.disabled).toBe(false);
     unmount();
@@ -410,7 +415,7 @@ describe("Select & Forecast quota transparency and gating", () => {
       }),
     );
     expect(screen.getByTestId("quota-banner").textContent).toContain(
-      "Đã dùng hết điểm gói, đang dùng mức miễn phí (2/3 điểm hôm nay)",
+      "Đã dùng hết credit gói, đang dùng mức miễn phí (2/3 credit hôm nay)",
     );
   });
 });

@@ -48,7 +48,7 @@ Bao gồm 21 tính năng từ Feature Map và 6 khoảng trống nghiệp vụ (
    - Thi thử Full Test & từng Part với giám khảo AI, ghi âm thật [F-06, F-07, F-08, GAP-01]
    - Chấm điểm 3 lần độc lập, lấy trung vị và khoảng tin cậy [F-09, GAP-01]
    - Xem kết quả: Band tổng & bằng chứng câu yếu nhất miễn phí, chi tiết 4 tiêu chí sau paywall [F-10, F-11] [D-04, D-05]
-   - Hạn mức lượt miễn phí 3 điểm/ngày kèm trần hệ thống [GAP-06, OQ-1]
+   - Hạn mức lượt miễn phí 3 credit/ngày kèm trần hệ thống [GAP-06, OQ-1]
    - Mua gói & thanh toán QR tự động kích hoạt [F-18, F-19, GAP-02]
    - Quản lý gói & xuất biên nhận thanh toán [F-20] [D-11]
    - Đối soát thanh toán xử lý ngoại lệ [GAP-02]
@@ -86,8 +86,8 @@ Bao gồm 21 tính năng từ Feature Map và 6 khoảng trống nghiệp vụ (
 
 ### 4.2. Phòng thi thử AI [Feature map F-06..F-08, GAP-01]
 - **F-06 Chọn chế độ thi:** [Feature map S07]
-  - Full Test (gồm đủ Part 1, Part 2, Part 3; thời lượng cụ thể: [chưa có]) — Tiêu tốn 3 điểm hạn mức miễn phí [OQ-1].
-  - Luyện riêng Part 1, Part 2, hoặc Part 3 — Tiêu tốn 1 điểm hạn mức/lượt [OQ-1].
+  - Full Test (gồm đủ Part 1, Part 2, Part 3; thời lượng cụ thể: [chưa có]) — Tiêu tốn 3 credit hạn mức miễn phí [OQ-1].
+  - Luyện riêng Part 1, Part 2, hoặc Part 3 — Tiêu tốn 1 credit hạn mức/lượt [OQ-1].
   - Chọn giọng giám khảo AI (danh sách giọng cụ thể: [chưa có]).
 - **F-07 Giao diện phòng thi:** [Feature map S08–S10]
   - Giám khảo AI đọc câu hỏi bằng giọng nói tự nhiên.
@@ -101,7 +101,7 @@ Bao gồm 21 tính năng từ Feature Map và 6 khoảng trống nghiệp vụ (
   - Mỗi bài nói được chấm 3 lần độc lập bởi AI evaluator. Điểm chính thức là trung vị (median) của 3 lần chấm.
   - Hiển thị khoảng tin cậy (Confidence Interval, ví dụ: "Band 6.5 (độ tin cậy: 6.5 – 7.0)").
 - **F-10 Hạn mức miễn phí:** [Feature map S12] [OQ-1] [GAP-06]
-  - Mỗi học viên miễn phí được cấp 3 điểm/ngày (đặt lại lúc 00:00 giờ Việt Nam).
+  - Mỗi học viên miễn phí được cấp 3 credit/ngày (đặt lại lúc 00:00 giờ Việt Nam).
   - Hệ thống áp dụng trần ngân sách AI toàn hệ sinh thái (tạm tính khoảng 33.000đ/ngày từ ngân sách AI < 1 triệu đồng/tháng; con số chính thức sẽ điều chỉnh sau khi đo đạc chi phí thực tế tại OQ-5 / #7). Khi chạm trần, học viên miễn phí được thông báo quay lại vào ngày hôm sau; học viên trả phí không bị giới hạn bởi trần này.
 - **F-11 Trả kết quả & Phân tách Paywall:** [Feature map S13–S14] [D-04] [D-05]
   - **Miễn phí xem:**
@@ -137,11 +137,11 @@ Bao gồm 21 tính năng từ Feature Map và 6 khoảng trống nghiệp vụ (
 
 ### 4.6. Gói dịch vụ, Thanh toán & Biên nhận [Feature map F-18..F-20, GAP-02] [D-11]
 - **F-18 Bốn gói dịch vụ:** [Feature map S22]
-  1. *Gói theo lượt:* 49.000đ — 3 lượt mở chi tiết bài thi, không hết hạn; không thêm lượt thi và vẫn áp dụng mức miễn phí 3 điểm/ngày kèm trần hệ thống.
-  2. *Gói tuần:* 99.000đ — **48 điểm thi** trong 7 ngày (cấu hình được, không trần ngày, không tính vào trần hệ thống miễn phí) và mở chi tiết mọi bài thi trong thời hạn gói.
-  3. *Gói tháng:* 249.000đ — **120 điểm thi** trong 30 ngày (cấu hình được, không trần ngày, không tính vào trần hệ thống miễn phí) và mở chi tiết mọi bài thi trong thời hạn gói.
-  4. *Gói đến ngày thi:* 349.000đ — **180 điểm thi** sử dụng đến hết ngày thi đã đăng ký (tối đa 60 ngày, cấu hình được), tự động kết thúc không tự gia hạn; mở chi tiết mọi bài thi trong thời hạn gói.
-  - *Quy tắc cộng dồn và hết điểm:* Mua thêm gói thời gian khi đang còn hạn sẽ cộng dồn điểm còn lại và nối đuôi ngày hết hạn (riêng gói đến ngày thi không cắt ngắn gói dài hơn đang có và tối đa 60 ngày). Khi hết điểm gói `P` hoặc hết hạn, học viên quay về mức miễn phí 3 điểm/ngày (vẫn mở được chi tiết các bài nếu gói chưa hết hạn).
+  1. *Gói theo lượt:* 49.000đ — 3 lượt mở chi tiết bài thi, không hết hạn; không thêm lượt thi và vẫn áp dụng mức miễn phí 3 credit/ngày kèm trần hệ thống.
+  2. *Gói tuần:* 99.000đ — **48 credit** trong 7 ngày (cấu hình được, không trần ngày, không tính vào trần hệ thống miễn phí) và mở chi tiết mọi bài thi trong thời hạn gói.
+  3. *Gói tháng:* 249.000đ — **120 credit** trong 30 ngày (cấu hình được, không trần ngày, không tính vào trần hệ thống miễn phí) và mở chi tiết mọi bài thi trong thời hạn gói.
+  4. *Gói đến ngày thi:* 349.000đ — **180 credit** sử dụng đến hết ngày thi đã đăng ký (tối đa 60 ngày, cấu hình được), tự động kết thúc không tự gia hạn; mở chi tiết mọi bài thi trong thời hạn gói.
+  - *Quy tắc cộng dồn và hết credit:* Mua thêm gói thời gian khi đang còn hạn sẽ cộng dồn credit còn lại và nối đuôi ngày hết hạn (riêng gói đến ngày thi không cắt ngắn gói dài hơn đang có và tối đa 60 ngày). Khi hết credit gói `P` hoặc hết hạn, học viên quay về mức miễn phí 3 credit/ngày (vẫn mở được chi tiết các bài nếu gói chưa hết hạn).
 - **F-19 Thanh toán mã QR:** [Feature map S23] [GAP-02]
   - Tích hợp cổng chuyển khoản ngân hàng SePay quét mã VietQR tự động kích hoạt tài khoản ngay khi nhận được tiền.
 - **F-20 Quản lý gói & Biên nhận thanh toán:** [Feature map S24] [D-11]

@@ -70,11 +70,11 @@ export function ModeGrid() {
                   on ? "bg-white/15 text-paper" : "bg-paper-2 text-ink",
                 )}
               >
-                {`${check.cost} điểm`}
+                {`${check.cost} credit`}
               </span>
               {blocked && (
                 <span className={cx("text-[11px] font-medium", on ? "text-amber-300" : "text-bad")}>
-                  {check.reason === "GLOBAL_CAP_REACHED" ? "Trần hôm nay đã đầy" : "Không đủ điểm"}
+                  {check.reason === "GLOBAL_CAP_REACHED" ? "Trần hôm nay đã đầy" : "Không đủ credit"}
                 </span>
               )}
             </div>

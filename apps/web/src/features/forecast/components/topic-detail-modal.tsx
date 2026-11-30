@@ -39,7 +39,7 @@ export function TopicDetailModal({
   const topicBlockedMessage =
     open && topicCheck && quota.isLoaded && !topicCheck.allowed && topicCheck.reason
       ? topicCheck.reason === "QUOTA_EXCEEDED" && (quota.status?.remainingPoints ?? 0) > 0
-        ? `Luyện cả chủ đề này cần ${topicCheck.cost} điểm (bạn còn ${quota.status?.remainingPoints ?? 0}/${quota.status?.dailyLimit ?? 3} điểm hôm nay). Bạn có thể luyện từng câu (1 điểm) hoặc nâng cấp gói trả phí.`
+        ? `Luyện cả chủ đề này cần ${topicCheck.cost} credit (bạn còn ${quota.status?.remainingPoints ?? 0}/${quota.status?.dailyLimit ?? 3} credit hôm nay). Bạn có thể luyện từng câu (1 credit) hoặc nâng cấp gói trả phí.`
         : getQuotaErrorMessage(topicCheck.reason, "start")
       : null;
 
@@ -50,7 +50,7 @@ export function TopicDetailModal({
           <div className="flex flex-wrap gap-1.5">
             <Badge tone="dark">{open.kind === "p1" ? "Part 1" : "Part 2 & 3"}</Badge>
             <Badge>{open.category}</Badge>
-            <Badge>{`${forecastPointCost(open.kind)} điểm`}</Badge>
+            <Badge>{`${forecastPointCost(open.kind)} credit`}</Badge>
             {open.tag === "hot" && (
               <Badge tone="accent">
                 <Flame size={11} /> Hay gặp
@@ -99,7 +99,7 @@ export function TopicDetailModal({
                     </div>
                     {onStartQuestion && (
                       <div className="flex shrink-0 items-center justify-end gap-2 sm:self-center">
-                        <span className="font-mono text-[11px] text-subtle">1 điểm</span>
+                        <span className="font-mono text-[11px] text-subtle">1 credit</span>
                         <Button
                           size="sm"
                           variant={qHistory ? "outline" : "soft"}

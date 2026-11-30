@@ -169,7 +169,7 @@ export function ForecastScreen() {
                 <Sparkles size={14} /> Gợi ý luyện tiếp
               </div>
               <span className="rounded-full bg-paper-2 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink">
-                {`${suggestionCheck?.cost ?? 1} điểm`}
+                {`${suggestionCheck?.cost ?? 1} credit`}
               </span>
             </div>
             <div className="mt-3 text-xl font-bold">{suggestion.title}</div>

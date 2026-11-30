@@ -73,14 +73,14 @@ export function BillingScreen() {
             {sub ? (
               sub.pointsRemaining > 0 ? (
                 <Badge tone="good">
-                  Còn {sub.pointsRemaining}/{sub.planPointsTotal} điểm · hết hạn {formatExpiryShort(subExpiresAtMs)}
+                  Còn {sub.pointsRemaining}/{sub.planPointsTotal} credit · hết hạn {formatExpiryShort(subExpiresAtMs)}
                 </Badge>
               ) : (
-                <Badge tone="warn">Đã dùng hết điểm gói</Badge>
+                <Badge tone="warn">Đã dùng hết credit gói</Badge>
               )
             ) : (
               <Badge tone="neutral">
-                {quota.status ? `${freeRemaining}/${freeLimit} điểm miễn phí hôm nay` : "3 điểm miễn phí/ngày"}
+                {quota.status ? `${freeRemaining}/${freeLimit} credit miễn phí hôm nay` : "3 credit miễn phí/ngày"}
               </Badge>
             )}
             {detailCredits > 0 && (
@@ -92,12 +92,12 @@ export function BillingScreen() {
               sub.pointsRemaining > 0 ? (
                 `Hiệu lực đến hết ${formatExpiryFull(subExpiresAtMs)} · Mở chi tiết 4 tiêu chí trong thời hạn gói.`
               ) : (
-                `Đã dùng hết điểm gói, đang dùng mức miễn phí (${freeRemaining}/${freeLimit} điểm hôm nay). Vẫn mở chi tiết mọi bài tới ${formatExpiryFull(subExpiresAtMs)}.`
+                `Đã dùng hết credit gói, đang dùng mức miễn phí (${freeRemaining}/${freeLimit} credit hôm nay). Vẫn mở chi tiết mọi bài tới ${formatExpiryFull(subExpiresAtMs)}.`
               )
             ) : detailCredits > 0 ? (
-              `Bạn còn ${detailCredits} lượt mở chi tiết bài thi và dùng mức ${freeRemaining}/${freeLimit} điểm miễn phí/ngày.`
+              `Bạn còn ${detailCredits} lượt mở chi tiết bài thi và dùng mức ${freeRemaining}/${freeLimit} credit miễn phí/ngày.`
             ) : (
-              "Nâng cấp để xem chi tiết 4 tiêu chí, bằng chứng và có thêm điểm luyện thi."
+              "Nâng cấp để xem chi tiết 4 tiêu chí, bằng chứng và có thêm credit luyện thi."
             )}
           </div>
         </div>
@@ -105,7 +105,7 @@ export function BillingScreen() {
 
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-lg font-bold">Chọn gói</h2>
-        <p className="text-xs text-subtle">Điểm thi chưa dùng hết sẽ mất khi gói hết hạn; mua thêm gói sẽ được cộng dồn ngày và điểm.</p>
+        <p className="text-xs text-subtle">Credit chưa dùng hết sẽ mất khi gói hết hạn; mua thêm gói sẽ được cộng dồn ngày và credit.</p>
       </div>
       <PlanGrid onPick={setPlan} />
 

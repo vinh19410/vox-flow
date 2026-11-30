@@ -418,11 +418,11 @@ describe("ResultsScreen with real scoring data", () => {
 
     renderWithApp(<ResultsScreen attemptId={ATTEMPT} />);
     const failedBox = await screen.findByTestId("results-failed");
-    expect(failedBox.textContent).toContain("điểm miễn phí trong ngày sẽ tự động hoàn lại");
+    expect(failedBox.textContent).toContain("credit miễn phí trong ngày sẽ tự động hoàn lại");
 
     fireEvent.click(screen.getByText("Chấm lại"));
     const alert = await screen.findByRole("alert");
-    expect(alert.textContent).toContain("Bạn không đủ điểm miễn phí hôm nay để chấm lại bài này");
+    expect(alert.textContent).toContain("Bạn không đủ credit miễn phí hôm nay để chấm lại bài này");
 
     retrySpy.mockRejectedValueOnce(
       Object.assign(new Error("GLOBAL_CAP_REACHED"), { data: { code: "TOO_MANY_REQUESTS" } }),
@@ -444,11 +444,11 @@ describe("ResultsScreen with real scoring data", () => {
 
     const h = renderWithApp(<ResultsScreen attemptId={ATTEMPT} />);
     await screen.findByText("Bạn đạt band 6.5");
-    expect(screen.getByText(/Miễn phí 0 điểm cho lần luyện lại đầu tiên của bài/)).toBeTruthy();
+    expect(screen.getByText(/Miễn phí 0 credit cho lần luyện lại đầu tiên của bài/)).toBeTruthy();
 
     fireEvent.click(screen.getByTestId("retake-weakest-btn"));
     const alert = await screen.findByRole("alert");
-    expect(alert.textContent).toContain("Bạn đã dùng hết 3/3 điểm miễn phí hôm nay");
+    expect(alert.textContent).toContain("Bạn đã dùng hết 3/3 credit miễn phí hôm nay");
     expect(h.go).not.toHaveBeenCalledWith("exam");
 
     attemptStartSpy.mockRejectedValueOnce(
