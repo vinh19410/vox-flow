@@ -73,25 +73,39 @@ describe("ScoringScreen (forecast practice scoring)", () => {
 
     const h = renderWithApp(<ScoringScreen />, { scoringAttempt: { kind: "attempt", attemptId: ATTEMPT, submitted: false } });
     expect(screen.getByTestId("scoring-progress")).toBeTruthy();
-    expect(screen.getAllByTestId("scoring-step").map((n) => n.textContent)).toEqual([
-      expect.stringContaining("Chuyển giọng nói thành chữ"),
-      expect.stringContaining("Chấm 4 tiêu chí"),
-      expect.stringContaining("Tổng hợp kết quả"),
-    ]);
+    expect(screen.getByRole("heading", { name: "Đang gửi bài thi…" })).toBeTruthy();
+    expect(screen.getByTestId("scoring-status").textContent).toBe("Hệ thống đang nhận câu trả lời của bạn.");
+    expect(screen.queryByTestId("scoring-step")).toBeNull();
+    expect(document.body.textContent).not.toMatch(
+      /lần chấm|lượt chấm|3 lần|chờ đến lượt|Chuyển giọng nói|Chấm 4 tiêu chí|Tổng hợp kết quả/i,
+    );
 
     await advance(0);
     expect(submitSpy).toHaveBeenCalledWith({ attemptId: ATTEMPT });
     expect(h.state().scoringAttempt).toEqual({ kind: "attempt", attemptId: ATTEMPT, submitted: true });
     expect(statusSpy).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId("scoring-status").textContent).toContain("chờ đến lượt");
+    expect(screen.getByRole("heading", { name: "Đang chấm bài của bạn" })).toBeTruthy();
+    expect(screen.getByTestId("scoring-status").textContent).toBe(
+      "Quá trình chấm bài đang diễn ra, vui lòng chờ trong giây lát.",
+    );
+    expect(screen.queryByTestId("scoring-step")).toBeNull();
 
     await advance(POLL_INTERVAL_MS);
     expect(statusSpy).toHaveBeenCalledTimes(2);
-    expect(screen.getByTestId("scoring-status").textContent).toContain("đang phân tích");
+    expect(screen.getByRole("heading", { name: "Đang chấm bài của bạn" })).toBeTruthy();
+    expect(screen.getByTestId("scoring-status").textContent).toBe(
+      "Quá trình chấm bài đang diễn ra, vui lòng chờ trong giây lát.",
+    );
+    expect(screen.queryByTestId("scoring-step")).toBeNull();
     expect(h.goResult).not.toHaveBeenCalled();
 
     await advance(POLL_INTERVAL_MS);
     expect(statusSpy).toHaveBeenCalledTimes(3);
+    expect(screen.getByRole("heading", { name: "Đang chấm bài của bạn" })).toBeTruthy();
+    expect(screen.getByTestId("scoring-status").textContent).toBe(
+      "Quá trình chấm bài đang diễn ra, vui lòng chờ trong giây lát.",
+    );
+    expect(screen.queryByTestId("scoring-step")).toBeNull();
     expect(h.goResult).toHaveBeenCalledWith(ATTEMPT, { replace: true });
     expect(h.state().scoringAttempt).toBeNull();
 
@@ -188,12 +202,26 @@ describe("ScoringScreen (forecast practice scoring)", () => {
     expect(screen.getByTestId("scoring-progress")).toBeTruthy();
   });
 
-  it("never mentions multiple runs while scoring", async () => {
-    statusSpy.mockResolvedValue(st("processing"));
-    renderWithApp(<ScoringScreen />, { scoringAttempt: { kind: "attempt", attemptId: ATTEMPT, submitted: true } });
-    await advance(0);
-    expect(document.body.textContent).not.toMatch(/lần chấm|lượt chấm|3 lần/i);
-  });
+  it.each(["queued", "processing"] as const)(
+    "shows only a generic scoring notice without background steps or run details when %s",
+    async (status) => {
+      statusSpy.mockResolvedValue(st(status));
+      renderWithApp(<ScoringScreen />, { scoringAttempt: { kind: "attempt", attemptId: ATTEMPT, submitted: true } });
+      await advance(0);
+      expect(screen.getByTestId("scoring-progress")).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Đang chấm bài của bạn" })).toBeTruthy();
+      expect(screen.getByTestId("scoring-status").textContent).toBe(
+        "Quá trình chấm bài đang diễn ra, vui lòng chờ trong giây lát.",
+      );
+      expect(
+        screen.getByText("Bài thi đã được lưu an toàn. Giữ trang này mở để xem kết quả ngay khi chấm xong."),
+      ).toBeTruthy();
+      expect(screen.queryByTestId("scoring-step")).toBeNull();
+      expect(document.body.textContent).not.toMatch(
+        /lần chấm|lượt chấm|3 lần|chờ đến lượt|Chuyển giọng nói|Chấm 4 tiêu chí|Tổng hợp kết quả/i,
+      );
+    },
+  );
 
   it("stops polling on unmount", async () => {
     statusSpy.mockResolvedValue(st("processing"));
@@ -375,7 +403,9 @@ describe("ScoringScreen (forecast practice scoring)", () => {
       expect(retrySpy).toHaveBeenCalledWith({ attemptId: ATTEMPT });
       expect(screen.queryByRole("alert")).toBeNull();
       expect(screen.getByTestId("scoring-progress")).toBeTruthy();
-      expect(screen.getByTestId("scoring-status").textContent).toContain("chờ đến lượt");
+      expect(screen.getByTestId("scoring-status").textContent).toBe(
+        "Quá trình chấm bài đang diễn ra, vui lòng chờ trong giây lát.",
+      );
       expect(h.state().scoringAttempt).toEqual({ kind: "attempt", attemptId: ATTEMPT, submitted: true });
     });
 
