@@ -19,7 +19,7 @@ export function HistoryScreen() {
 
   return (
     <>
-      <PageHead eyebrow="S19" title="Lịch sử bài làm" sub="Vùng mờ là khoảng tin cậy của từng bài — giúp bạn thấy tiến bộ thật, không phải dao động ngẫu nhiên." />
+      <PageHead eyebrow="S19" title="Lịch sử bài làm" />
 
       <div className="mb-5 flex flex-wrap gap-2">
         {([{ id: "all", title: "Tất cả" }, ...MODES] as { id: Mode | "all"; title: string }[]).map((m) => (
@@ -51,7 +51,6 @@ export function HistoryScreen() {
             size="md"
             icon={TrendingUp}
             title="Chưa có bài nào cho bộ lọc này."
-            description="Hãy thử chọn bộ lọc chế độ thi khác hoặc làm thêm bài thi để xem biểu đồ tiến độ."
             className="py-12"
           />
         )}
@@ -65,7 +64,6 @@ export function HistoryScreen() {
             size="md"
             icon={History}
             title="Chưa có lịch sử làm bài"
-            description="Mọi bài thi thử và kết quả đánh giá sẽ được ghi nhận tại đây để bạn tiện theo dõi sự tiến bộ."
             action={{
               label: "Thi thử ngay",
               onClick: () => go("select"),

@@ -76,10 +76,11 @@ describe("PlanGrid", () => {
 
     expect(screen.getByText("3 lượt chi tiết")).toBeTruthy();
     expect(screen.getByText("Dùng theo mức 3 credit miễn phí/ngày")).toBeTruthy();
-    expect(screen.getByText("48 credit trong 7 ngày (không trần ngày)")).toBeTruthy();
-    expect(screen.getByText("120 credit trong 30 ngày (không trần ngày)")).toBeTruthy();
+    expect(screen.getByText("48 credit trong 7 ngày")).toBeTruthy();
+    expect(screen.getByText("120 credit trong 30 ngày")).toBeTruthy();
     expect(screen.getByText("180 credit đến hết ngày thi (tối đa 60 ngày)")).toBeTruthy();
     expect(screen.getByText("Cộng dồn credit & ngày khi mua thêm")).toBeTruthy();
+    expect(screen.queryByText(/trần ngày/i)).toBeNull();
     expect(screen.queryByText(/điểm/i)).toBeNull();
   });
 });

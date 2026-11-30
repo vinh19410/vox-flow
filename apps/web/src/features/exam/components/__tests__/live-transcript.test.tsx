@@ -33,9 +33,11 @@ describe("LiveTranscript honesty (#127)", () => {
     expect(screen.queryByText("(Không nhận được giọng nói)")).toBeNull();
   });
 
-  it("keeps the examiner-thinking block unchanged", () => {
-    render(<LiveTranscript phase="examiner-thinking" />);
+  it("shows only the concise examiner-thinking status without verbose subtext", () => {
+    const { container } = render(<LiveTranscript phase="examiner-thinking" />);
 
     expect(screen.getByText("Giám khảo AI đang phân tích câu trả lời…")).toBeTruthy();
+    expect(container.querySelector("p")).toBeNull();
+    expect(screen.queryByText(/bám sát ý tưởng/i)).toBeNull();
   });
 });

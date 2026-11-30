@@ -6,6 +6,8 @@ import { createInitialState } from "@/features/app-state/initial-state";
 import { ProtoToast } from "@/features/app-state/toast";
 import { AppCtx, type AppCtxValue, type AppState } from "@/features/app-state/types";
 import { DashboardScreen } from "@/features/dashboard/dashboard-screen";
+import { RecentAttemptCard } from "@/features/dashboard/components/recent-attempt-card";
+import { TodayTasks } from "@/features/dashboard/components/today-tasks";
 import { ForecastScreen } from "@/features/forecast/forecast-screen";
 import { useQuery } from "@tanstack/react-query";
 import type * as TanstackQuery from "@tanstack/react-query";
@@ -141,6 +143,7 @@ describe("ForecastScreen", () => {
   it("renders the quarter label, kind tabs, and p1 topic cards", () => {
     renderWithApp(<ForecastScreen />);
     expect(screen.getByText(/Quý 3\/2026/)).toBeTruthy();
+    expect(screen.queryByText(/không thể học vẹt/i)).toBeNull();
 
     expect(screen.getByRole("button", { name: /^Part 1 3/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: /^Part 2 & 3 1/ })).toBeTruthy();
@@ -223,6 +226,13 @@ describe("ForecastScreen", () => {
 
     fireEvent.change(search, { target: { value: "zzz-no-match" } });
     expect(screen.getByText("Không có chủ đề nào khớp bộ lọc.")).toBeTruthy();
+    expect(screen.getByText('Không tìm thấy kết quả cho "zzz-no-match".')).toBeTruthy();
+    expect(screen.queryByText(/Thử chọn bộ lọc khác/i)).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Đã lưu" }));
+    expect(screen.getByText("Chưa có chủ đề nào được lưu")).toBeTruthy();
+    expect(screen.queryByText(/Bấm biểu tượng đánh dấu/i)).toBeNull();
+    expect(screen.queryByText('Không tìm thấy kết quả cho "zzz-no-match".')).toBeNull();
   });
 
   it("toggles save on a topic and shows the save toast", () => {
@@ -251,8 +261,16 @@ describe("HistoryScreen", () => {
         { id: "h1", date: "2025-04-01", mode: "p1", band: 6.0, range: [5.5, 6.5], topic: "Hometown · Music" },
       ],
     });
+    expect(screen.queryByText(/Vùng mờ là khoảng tin cậy/i)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Part 3" }));
     expect(screen.getByText("Chưa có bài nào cho bộ lọc này.")).toBeTruthy();
+    expect(screen.queryByText(/Hãy thử chọn bộ lọc/i)).toBeNull();
+  });
+
+  it("renders empty history state without verbose description", () => {
+    renderWithApp(<HistoryScreen />, { attempts: [] });
+    expect(screen.getByText("Chưa có lịch sử làm bài")).toBeTruthy();
+    expect(screen.queryByText(/Mọi bài thi thử và kết quả đánh giá/i)).toBeNull();
   });
 });
 
@@ -357,7 +375,8 @@ describe("SelectScreen", () => {
 describe("DashboardScreen", () => {
   it("renders the empty state with a first-attempt CTA", () => {
     const { go } = renderWithApp(<DashboardScreen />, { attempts: [] });
-    expect(screen.getByText(/Chưa có bài làm nào/)).toBeTruthy();
+    expect(screen.getAllByText("Chưa có bài làm nào")).toHaveLength(1);
+    expect(screen.queryByText(/việc cần luyện mỗi ngày/i)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Thi thử bài đầu tiên/ }));
     expect(go).toHaveBeenCalledWith("select");
   });
@@ -373,11 +392,31 @@ describe("DashboardScreen", () => {
     expect(screen.getByText("còn thiếu 1.0")).toBeTruthy();
     expect(screen.getByText(String(daysUntil(inThreeWeeks)))).toBeTruthy();
     expect(screen.getByText("ngày nữa")).toBeTruthy();
+    expect(screen.queryByText("Duy trì đều đặn để đạt mục tiêu")).toBeNull();
     expect(screen.getByText("Việc hôm nay")).toBeTruthy();
     expect(screen.getByText("Chưa có việc cần làm hôm nay")).toBeTruthy();
+    expect(screen.queryByText(/Bạn đã hoàn thành các mục tiêu gần nhất/i)).toBeNull();
     expect(screen.getByText("Bài gần nhất")).toBeTruthy();
 
     fireEvent.click(screen.getByText("Weather · Sports"));
     expect(goResult).toHaveBeenCalledWith("a6");
+  });
+
+  it("omits verbose descriptions in standalone TodayTasks and RecentAttemptCard empty states", () => {
+    const emptyToday = renderWithApp(<TodayTasks attempts={[]} />);
+    expect(screen.getByText("Chưa có việc cần làm hôm nay")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Làm bài thi thử" })).toBeTruthy();
+    expect(screen.queryByText(/phân tích lỗi sai/i)).toBeNull();
+    emptyToday.unmount();
+
+    const populatedToday = renderWithApp(<TodayTasks attempts={TEST_ATTEMPTS} />);
+    expect(screen.getByRole("button", { name: "Luyện đề forecast" })).toBeTruthy();
+    expect(screen.queryByText(/mục tiêu gần nhất/i)).toBeNull();
+    populatedToday.unmount();
+
+    renderWithApp(<RecentAttemptCard attempts={[]} />);
+    expect(screen.getByText("Chưa có bài thi nào")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Thi thử ngay" })).toBeTruthy();
+    expect(screen.queryByText(/ghi nhận điểm số và lịch sử/i)).toBeNull();
   });
 });

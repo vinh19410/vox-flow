@@ -38,11 +38,11 @@ export function QuotaBanner({ className }: QuotaBannerProps) {
             Gói {sub.planName} · Còn {sub.pointsRemaining}/{sub.planPointsTotal} credit · hết hạn {formatExpiryShort(sub.expiresAtMs)}
           </span>
         </div>
-        <span className="text-xs text-good/90">
-          {sub.pointsRemaining < 3 && status.globalCapReached
-            ? "Các bài vượt số credit gói sẽ dùng mức miễn phí (tạm chờ trần hệ thống)"
-            : "Không áp dụng trần ngày hay trần hệ thống"}
-        </span>
+        {sub.pointsRemaining < 3 && status.globalCapReached && (
+          <span className="text-xs text-good/90">
+            Các bài vượt số credit gói sẽ dùng mức miễn phí (tạm chờ trần hệ thống)
+          </span>
+        )}
       </div>
     );
   }

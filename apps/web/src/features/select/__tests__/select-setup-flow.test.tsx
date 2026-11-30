@@ -326,6 +326,7 @@ describe("Select & Forecast quota transparency and gating", () => {
     );
     expect(screen.getByText("2 credit")).toBeTruthy();
     expect(screen.getAllByText("1 credit").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(/học thuộc|hỏi sâu vào ý bạn vừa nói/i)).toBeNull();
     expect(
       screen.getByTestId("forecast-modal-quota-alert").textContent,
     ).toContain("Luyện cả chủ đề này cần 2 credit (bạn còn 1/3 credit hôm nay)");
@@ -390,12 +391,36 @@ describe("Select & Forecast quota transparency and gating", () => {
     );
 
     expect(screen.getByTestId("quota-banner").textContent).toContain("Gói 7 ngày · Còn 45/48 credit · hết hạn");
+    expect(screen.getByTestId("quota-banner").textContent).not.toMatch(/trần ngày|trần hệ thống/i);
+    expect(screen.queryByText(/Câu hỏi lấy từ ngân hàng đề quý này/i)).toBeNull();
     expect(screen.queryByText("Không giới hạn")).toBeNull();
     expect(screen.getAllByText("3 credit").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText(/Trừ vào credit gói/)).toBeTruthy();
     const startBtn = screen.getByRole("button", { name: /Đồng ý ghi âm & bắt đầu/ }) as HTMLButtonElement;
     expect(startBtn.disabled).toBe(false);
     unmount();
+
+    // When subscription has < 3 credits left and global cap is reached, keep the fallback warning
+    const lowSub = renderWithQuota(
+      <SelectScreen />,
+      makeQuotaStatus({
+        entitlement: "paid",
+        subscription: {
+          planId: "week",
+          planName: "7 ngày",
+          pointsRemaining: 2,
+          planPointsTotal: 48,
+          expiresAtMs: Date.UTC(2026, 10, 21, 10, 0, 0),
+        },
+        usingFreeFallback: false,
+        remainingPoints: 0,
+        globalCapReached: true,
+      }),
+    );
+    expect(screen.getByTestId("quota-banner").textContent).toContain(
+      "Các bài vượt số credit gói sẽ dùng mức miễn phí (tạm chờ trần hệ thống)",
+    );
+    lowSub.unmount();
 
     // When subscription points are 0, falls back to free daily points & global cap
     renderWithQuota(

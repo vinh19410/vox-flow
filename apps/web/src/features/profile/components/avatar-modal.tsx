@@ -73,12 +73,7 @@ export function AvatarModal({
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand">
             <Sparkles size={20} />
           </div>
-          <div>
-            <h2 className="text-xl font-bold tracking-tight">Chọn ảnh đại diện</h2>
-            <p className="text-xs text-subtle">
-              Tùy biến hình ảnh đại diện cá nhân hóa trên Vox Flow
-            </p>
-          </div>
+          <h2 className="text-xl font-bold tracking-tight">Chọn ảnh đại diện</h2>
         </div>
 
         {/* Live Preview Circle */}

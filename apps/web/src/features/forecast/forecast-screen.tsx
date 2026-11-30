@@ -142,7 +142,6 @@ export function ForecastScreen() {
       <PageHead
         eyebrow={`Đề forecast · ${QUARTER.label} · ${QUARTER.range}`}
         title="Luyện theo đề dự đoán"
-        sub={`Tổng hợp từ báo cáo của thí sinh vừa thi, cập nhật ${QUARTER.updated}. Giám khảo AI vẫn hỏi nối tiếp theo câu trả lời của bạn — không thể học vẹt.`}
         right={
           <Button variant="outline" onClick={random} disabled={isLoading || topics.length === 0}>
             <Shuffle size={16} /> Bốc ngẫu nhiên đề hot
@@ -268,11 +267,9 @@ export function ForecastScreen() {
                 : "Không có chủ đề nào khớp bộ lọc."
             }
             description={
-              filter === "saved"
-                ? "Bấm biểu tượng đánh dấu trên các thẻ chủ đề để lưu lại và ôn tập sau."
-                : q
-                  ? `Không tìm thấy chủ đề nào cho "${q}". Thử tìm kiếm với từ khóa khác.`
-                  : "Thử chọn bộ lọc khác hoặc chuyển sang tab Part khác."
+              filter !== "saved" && q
+                ? `Không tìm thấy kết quả cho "${q}".`
+                : undefined
             }
             action={
               filter !== "all" || q

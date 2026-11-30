@@ -20,13 +20,11 @@ export function DashboardScreen() {
         <PageHead
           eyebrow="Trang chủ"
           title={greetingName ? `Chào ${greetingName}!` : "Chào bạn!"}
-          sub="Chưa có bài làm nào. Làm bài đầu tiên để có band ước lượng và việc cần luyện mỗi ngày."
         />
         <EmptyState
           size="lg"
           icon={Mic}
-          title="Bắt đầu bài thi thử đầu tiên"
-          description="Làm bài đầu tiên để có band ước lượng và việc cần luyện mỗi ngày."
+          title="Chưa có bài làm nào"
           action={{
             label: "Thi thử bài đầu tiên",
             onClick: () => go("select"),

@@ -480,4 +480,14 @@ describe("ProfileScreen component", () => {
     ).toBeTruthy();
     expect(screen.getByText(/Nâng cấp để xem trọn vẹn điểm mạnh\/yếu 4 tiêu chí/)).toBeTruthy();
   });
+
+  it("omits verbose or AI-filler descriptions from page header and cards", () => {
+    renderProfile();
+
+    expect(screen.queryByText(/thông tin định danh/i)).toBeNull();
+    expect(screen.queryByText(/xuất hiện trên bài thi & bảng điểm/i)).toBeNull();
+    expect(screen.queryByText(/đo lường độ lệch/i)).toBeNull();
+    expect(screen.queryByText(/thuật toán AI/i)).toBeNull();
+    expect(screen.queryByText("Thông tin phiên làm việc và bảo mật")).toBeNull();
+  });
 });

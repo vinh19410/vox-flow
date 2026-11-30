@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRight, Bookmark, BookmarkCheck, CornerDownRight, Flame, Info, Mic, RotateCcw, Users } from "lucide-react";
+import { AlertCircle, ArrowRight, Bookmark, BookmarkCheck, CornerDownRight, Flame, Mic, RotateCcw, Users } from "lucide-react";
 
 import { Badge } from "@/components/ds/badge";
 import { Button } from "@/components/ds/button";
@@ -129,11 +129,6 @@ export function TopicDetailModal({
                 </div>
               );
             })}
-          </div>
-
-          <div className="mt-5 flex items-start gap-2.5 rounded-2xl bg-info-soft px-4 py-3 text-[13px] text-info">
-            <Info size={15} className="mt-0.5 shrink-0" />
-            Câu hỏi thật có thể khác cách diễn đạt. Hãy trả lời tự nhiên thay vì học thuộc — giám khảo AI sẽ hỏi sâu vào ý bạn vừa nói.
           </div>
 
           {topicBlockedMessage && (

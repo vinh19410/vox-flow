@@ -14,7 +14,6 @@ export function SelectScreen() {
       <PageHead
         eyebrow="S07 · Thi thử"
         title="Chọn bài thi"
-        sub="Câu hỏi lấy từ ngân hàng đề quý này. Giám khảo sẽ hỏi nối tiếp dựa trên câu trả lời của bạn."
       />
 
       <QuotaBanner className="mb-5" />
