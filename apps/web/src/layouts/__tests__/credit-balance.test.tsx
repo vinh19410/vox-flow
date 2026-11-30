@@ -160,7 +160,8 @@ describe("deriveCreditSummary", () => {
     expect(summary.percent).toBe(94);
     expect(summary.tone).toBe("good");
     expect(summary.label).toBe("Credit gói");
-    expect(summary.subtext).toMatch(/^Hết hạn \d{2}[/-]\d{2}$/);
+    expect(summary.subtext).toBe("Hết hạn 07/12/2026");
+    expect(summary.ariaLabel).toContain("Hết hạn 07/12/2026");
     expect(summary.ctaLabel).toBeNull();
   });
 
@@ -181,6 +182,7 @@ describe("deriveCreditSummary", () => {
 
     expect(summary.mode).toBe("paid");
     expect(summary.tone).toBe("warn");
+    expect(summary.subtext).toBe("Hết hạn 07/12/2026");
     expect(summary.ctaLabel).toBe("Mua thêm");
   });
 
@@ -364,7 +366,8 @@ describe("SidebarCreditSection", () => {
     expect(within(card).getByText("Credit gói")).toBeTruthy();
     expect(within(card).getByText("45")).toBeTruthy();
     expect(within(card).getByText("/48 credit")).toBeTruthy();
-    expect(within(card).getByText(/Hết hạn \d{2}[/-]\d{2}/)).toBeTruthy();
+    expect(within(card).getByText("Hết hạn 07/12/2026")).toBeTruthy();
+    expect(card.getAttribute("aria-label")).toContain("Hết hạn 07/12/2026");
 
     const bar = within(card).getByRole("progressbar");
     expect(bar.getAttribute("aria-valuenow")).toBe("45");
@@ -405,6 +408,26 @@ describe("SidebarCreditSection", () => {
     expect(within(card).getByText("/3 credit")).toBeTruthy();
     expect(within(card).getByText("Đặt lại 00:00")).toBeTruthy();
     expect(within(card).getByText("Nâng cấp")).toBeTruthy();
+  });
+
+  it("renders paid low-balance state (< 3 credits) with full expiry date and 'Mua thêm' CTA", () => {
+    renderWithQuota(
+      <SidebarCreditSection />,
+      makeQuotaStatus({
+        entitlement: "paid",
+        subscription: {
+          planId: "week",
+          planName: "7 ngày",
+          pointsRemaining: 2,
+          planPointsTotal: 48,
+          expiresAtMs: Date.UTC(2026, 11, 28, 10, 0, 0),
+        },
+      }),
+    );
+
+    const card = screen.getByTestId("sidebar-credit-section");
+    expect(within(card).getByText("Hết hạn 28/12/2026")).toBeTruthy();
+    expect(within(card).getByText("Mua thêm")).toBeTruthy();
   });
 
   it("renders exhausted subscription fallback state with 'Hết credit gói' and 'Mua thêm'", () => {
@@ -465,6 +488,7 @@ describe("HeaderCreditBadge", () => {
     const paidBadge = screen.getByTestId("header-credit-badge");
     expect(paidBadge.textContent).toContain("45/48 credit");
     expect(paidBadge.getAttribute("aria-label")).toContain("45/48 credit");
+    expect(paidBadge.getAttribute("aria-label")).toContain("Hết hạn 07/12/2026");
     unmount();
 
     const { go } = renderWithQuota(<HeaderCreditBadge />, makeQuotaStatus({ remainingPoints: 2, dailyLimit: 3 }));

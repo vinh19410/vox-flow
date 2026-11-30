@@ -13,7 +13,7 @@ import { vnd } from "@/lib/format";
 import { PaymentPanel } from "./components/payment-panel";
 import { PlanGrid } from "./components/plan-grid";
 import type { Plan } from "./data";
-import { formatExpiryFull, formatExpiryShort } from "./plan-utils";
+import { formatExpiryFull } from "./plan-utils";
 import { useBillingOrders, useBillingStatus, type BillingReceiptItem } from "./use-billing-status";
 
 function downloadReceipt(item: BillingReceiptItem) {
@@ -72,7 +72,7 @@ export function BillingScreen() {
             {sub ? (
               sub.pointsRemaining > 0 ? (
                 <Badge tone="good">
-                  Còn {sub.pointsRemaining}/{sub.planPointsTotal} credit · hết hạn {formatExpiryShort(subExpiresAtMs)}
+                  Còn {sub.pointsRemaining}/{sub.planPointsTotal} credit · hết hạn {formatExpiryFull(subExpiresAtMs)}
                 </Badge>
               ) : (
                 <Badge tone="warn">Đã dùng hết credit gói</Badge>
