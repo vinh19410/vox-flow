@@ -6,6 +6,7 @@ import { createInitialState } from "@/features/app-state/initial-state";
 import { AppCtx } from "@/features/app-state/types";
 import type { AppCtxValue, AppState } from "@/features/app-state/types";
 import { authClient } from "@/lib/auth-client";
+import { useBillingStatus } from "@/features/billing/use-billing-status";
 import { trpcClient } from "@/utils/trpc";
 
 import { ProfileScreen } from "../profile-screen";
@@ -21,6 +22,10 @@ vi.mock("@/lib/auth-client", () => ({
     useSession: vi.fn(),
     updateUser: vi.fn(),
   },
+}));
+
+vi.mock("@/features/billing/use-billing-status", () => ({
+  useBillingStatus: vi.fn(),
 }));
 
 vi.mock("@/utils/trpc", () => ({
@@ -64,6 +69,12 @@ function renderProfile(seed?: Partial<AppState>) {
 describe("ProfileScreen component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useBillingStatus).mockReturnValue({
+      isLoaded: false,
+      isLoading: false,
+      status: null,
+      refetch: vi.fn(),
+    });
     vi.mocked(authClient.useSession).mockReturnValue({
       data: {
         user: {
@@ -429,5 +440,44 @@ describe("ProfileScreen component", () => {
     renderProfile({ email: "fallback@example.com" });
 
     expect(screen.queryByText("Đã xác thực")).toBeNull();
+  });
+
+  it("shows credit terminology for active subscription and pack detail credits while preserving IELTS band copy", () => {
+    vi.mocked(useBillingStatus).mockReturnValue({
+      isLoaded: true,
+      isLoading: false,
+      status: {
+        subscription: {
+          planId: "week",
+          planName: "7 ngày",
+          pointsRemaining: 45,
+          planPointsTotal: 48,
+          expiresAt: Date.UTC(2026, 11, 7, 10, 0, 0),
+        },
+        detailCredits: 0,
+      },
+      refetch: vi.fn(),
+    });
+
+    const { unmount } = renderProfile();
+    expect(screen.getByText(/Còn 45\/48 credit · hết hạn/)).toBeTruthy();
+    expect(screen.getByText("Band điểm mục tiêu")).toBeTruthy();
+    unmount();
+
+    vi.mocked(useBillingStatus).mockReturnValue({
+      isLoaded: true,
+      isLoading: false,
+      status: {
+        subscription: null,
+        detailCredits: 2,
+      },
+      refetch: vi.fn(),
+    });
+
+    renderProfile();
+    expect(
+      screen.getByText("Còn 2 lượt mở chi tiết bài thi và mức 3 credit miễn phí/ngày."),
+    ).toBeTruthy();
+    expect(screen.getByText(/Nâng cấp để xem trọn vẹn điểm mạnh\/yếu 4 tiêu chí/)).toBeTruthy();
   });
 });

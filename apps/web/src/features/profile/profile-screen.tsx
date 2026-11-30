@@ -403,9 +403,9 @@ export function ProfileScreen() {
               <div className="text-xs text-subtle">Quyền lợi tài khoản:</div>
               <p className="mt-1 text-sm font-medium text-ink">
                 {activeSub
-                  ? `Còn ${activeSub.pointsRemaining}/${activeSub.planPointsTotal} điểm · hết hạn ${formatExpiryFull(activeSub.expiresAt)}. Mở chi tiết 4 tiêu chí trong thời hạn gói.`
+                  ? `Còn ${activeSub.pointsRemaining}/${activeSub.planPointsTotal} credit · hết hạn ${formatExpiryFull(activeSub.expiresAt)}. Mở chi tiết 4 tiêu chí trong thời hạn gói.`
                   : detailCredits > 0
-                    ? `Còn ${detailCredits} lượt mở chi tiết bài thi và mức 3 điểm miễn phí/ngày.`
+                    ? `Còn ${detailCredits} lượt mở chi tiết bài thi và mức 3 credit miễn phí/ngày.`
                     : "Mở band tổng và xem chi tiết bằng chứng của 1 câu yếu nhất."}
               </p>
               {!activeSub && (

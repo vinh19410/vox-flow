@@ -812,7 +812,8 @@ describe("ExamScreen submit", () => {
 
     const blocked = screen.getByTestId("exam-quota-blocked");
     expect(blocked.getAttribute("role")).toBe("alert");
-    expect(blocked.textContent).toContain("Bạn đã dùng hết 3/3 điểm miễn phí hôm nay");
+    expect(blocked.textContent).toContain("Bạn đã dùng hết credit miễn phí hôm nay");
+    expect(blocked.textContent).toContain("Bạn đã dùng hết 3/3 credit miễn phí hôm nay");
     expect(blocked.textContent).toContain("00:00 (giờ Việt Nam)");
     expect(screen.queryByText(/Bắt đầu Part 1/)).toBeNull();
 

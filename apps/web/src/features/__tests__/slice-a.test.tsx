@@ -157,13 +157,18 @@ describe("LandingScreen", () => {
     const freeCard = freeHeading.closest("div.rounded-3xl") ?? freeHeading.parentElement;
     expect(freeCard).not.toBeNull();
     expect(freeCard?.textContent).not.toMatch(/không giới hạn|mọi lượt|hết lượt free/i);
-    expect(freeCard?.textContent).toContain("3 điểm miễn phí mỗi ngày (Full Test 3 điểm, mỗi Part 1 điểm)");
+    expect(freeCard?.textContent).toContain("3 credit miễn phí mỗi ngày (Full Test 3 credit, mỗi Part 1 credit)");
 
-    expect(screen.getByText("Không cần thẻ · 3 điểm miễn phí mỗi ngày")).toBeTruthy();
+    expect(screen.getByText("Không cần thẻ · 3 credit miễn phí mỗi ngày")).toBeTruthy();
     expect(screen.getByText("Band tổng miễn phí trong hạn mức")).toBeTruthy();
     expect(
-      screen.getByText(/Mỗi ngày 3 điểm miễn phí: Full Test 3 điểm, mỗi Part 1 điểm/),
+      screen.getByText(/Mỗi ngày 3 credit miễn phí: Full Test 3 credit, mỗi Part 1 credit/),
     ).toBeTruthy();
+
+    expect(screen.getByText("48 credit trong 7 ngày (không trần ngày)")).toBeTruthy();
+    expect(screen.getByText("180 credit đến hết ngày thi (tối đa 60 ngày)")).toBeTruthy();
+    expect(screen.getByText("Dùng theo mức 3 credit miễn phí/ngày")).toBeTruthy();
+    expect(screen.queryByText(/điểm thi/i)).toBeNull();
 
     expect(screen.queryByText(/mọi lượt/i)).toBeNull();
     expect(screen.queryByText(/hết lượt free/i)).toBeNull();

@@ -21,7 +21,7 @@ export function TopicCard({ topic: t, band, saved, onOpen, onToggleSave }: Topic
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap gap-1.5">
           <Badge>{t.category}</Badge>
-          <Badge>{`${forecastPointCost(t.kind)} điểm`}</Badge>
+          <Badge>{`${forecastPointCost(t.kind)} credit`}</Badge>
           {t.tag === "hot" && (
             <Badge tone="accent">
               <Flame size={11} /> Hay gặp

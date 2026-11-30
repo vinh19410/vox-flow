@@ -124,7 +124,7 @@ describe("useScoringJob retry budget", () => {
       await result.current.retryScoring();
     });
     expect(result.current.actionError).toBe(
-      "Bạn không đủ điểm miễn phí hôm nay để chấm lại bài này. Điểm sẽ đặt lại lúc 00:00 (giờ Việt Nam).",
+      "Bạn không đủ credit miễn phí hôm nay để chấm lại bài này. Credit sẽ đặt lại lúc 00:00 (giờ Việt Nam).",
     );
     expect(result.current.view.kind).toBe("failed");
 
@@ -135,7 +135,7 @@ describe("useScoringJob retry budget", () => {
       await result.current.retryScoring();
     });
     expect(result.current.actionError).toBe(
-      "Hạn mức miễn phí toàn hệ thống hôm nay đã tạm đầy nên chưa thể chấm lại. Điểm miễn phí (nếu còn trong hạn mức hoàn 3 lần/ngày) được hoàn tự động; vui lòng thử lại sau 00:00 (giờ Việt Nam) hoặc nâng cấp gói trả phí.",
+      "Hạn mức miễn phí toàn hệ thống hôm nay đã tạm đầy nên chưa thể chấm lại. Credit miễn phí (nếu còn trong hạn mức hoàn 3 lần/ngày) được hoàn tự động; vui lòng thử lại sau 00:00 (giờ Việt Nam) hoặc nâng cấp gói trả phí.",
     );
     expect(result.current.view.kind).toBe("failed");
   });

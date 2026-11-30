@@ -15,7 +15,7 @@ export const PLANS: Plan[] = [
     price: 49000,
     unit: "3 lượt chi tiết",
     points: 0,
-    perks: ["Mở chi tiết 4 tiêu chí + bằng chứng cho 3 bài", "Không hết hạn", "Dùng theo mức 3 điểm miễn phí/ngày"],
+    perks: ["Mở chi tiết 4 tiêu chí + bằng chứng cho 3 bài", "Không hết hạn", "Dùng theo mức 3 credit miễn phí/ngày"],
   },
   {
     id: "week",
@@ -23,7 +23,7 @@ export const PLANS: Plan[] = [
     price: 99000,
     unit: "/ tuần",
     points: 48,
-    perks: ["48 điểm thi trong 7 ngày (không trần ngày)", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Báo lỗi chấm ưu tiên"],
+    perks: ["48 credit trong 7 ngày (không trần ngày)", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Báo lỗi chấm ưu tiên"],
   },
   {
     id: "exam",
@@ -31,7 +31,7 @@ export const PLANS: Plan[] = [
     price: 349000,
     unit: "trọn gói",
     points: 180,
-    perks: ["180 điểm thi đến hết ngày thi (tối đa 60 ngày)", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Hết hạn tự dừng, không tự gia hạn"],
+    perks: ["180 credit đến hết ngày thi (tối đa 60 ngày)", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Hết hạn tự dừng, không tự gia hạn"],
     best: true,
   },
   {
@@ -40,6 +40,6 @@ export const PLANS: Plan[] = [
     price: 249000,
     unit: "/ tháng",
     points: 120,
-    perks: ["120 điểm thi trong 30 ngày (không trần ngày)", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Cộng dồn điểm & ngày khi mua thêm"],
+    perks: ["120 credit trong 30 ngày (không trần ngày)", "Mở chi tiết 4 tiêu chí trong thời hạn gói", "Cộng dồn credit & ngày khi mua thêm"],
   },
 ];
