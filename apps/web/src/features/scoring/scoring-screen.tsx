@@ -15,12 +15,6 @@ import {
   type ScoringView,
 } from "./use-scoring-job";
 
-export const SCORING_STEPS = [
-  "Chuyển giọng nói thành chữ",
-  "Chấm 4 tiêu chí",
-  "Tổng hợp kết quả",
-] as const;
-
 export function ScoringScreen() {
   const { s, set, go, goResult, pendingSubmission, setPendingSubmission } = useApp();
   const added = useRef(false);
@@ -266,38 +260,22 @@ function ScoringProgress({ view }: { view: Extract<ScoringView, { kind: "submitt
   const sub =
     view.kind === "submitting"
       ? "Hệ thống đang nhận câu trả lời của bạn."
-      : view.kind === "in_progress" && view.status === "queued"
-        ? "Bài thi đang chờ đến lượt chấm."
-        : "AI đang phân tích phần nói của bạn.";
+      : "Quá trình chấm bài đang diễn ra, vui lòng chờ trong giây lát.";
 
   return (
-    <Card className="p-7 text-left sm:p-8" data-testid="scoring-progress" aria-live="polite">
-      <div className="flex items-center gap-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
-          <Loader2 size={22} className="animate-spin" aria-hidden />
-        </span>
-        <div className="min-w-0">
-          <h1 className="text-lg leading-tight font-bold sm:text-xl">{title}</h1>
-          <p className="mt-1 text-sm text-ink-2" data-testid="scoring-status">
-            {sub}
-          </p>
-        </div>
-      </div>
-      <ol className="mt-6 space-y-2.5">
-        {SCORING_STEPS.map((label, k) => (
-          <li
-            key={label}
-            data-testid="scoring-step"
-            className="flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 text-sm font-medium"
-          >
-            <span className="tnum grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white font-mono text-[11px] font-semibold text-subtle">
-              {k + 1}
-            </span>
-            {label}
-          </li>
-        ))}
-      </ol>
-      <p className="mt-5 text-xs leading-relaxed text-subtle">
+    <Card
+      className="flex flex-col items-center p-7 text-center sm:p-8"
+      data-testid="scoring-progress"
+      aria-live="polite"
+    >
+      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
+        <Loader2 size={26} className="animate-spin" aria-hidden />
+      </span>
+      <h1 className="mt-5 text-lg leading-tight font-bold text-ink sm:text-xl">{title}</h1>
+      <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-2" data-testid="scoring-status">
+        {sub}
+      </p>
+      <p className="mt-6 w-full border-t border-line pt-4 text-xs leading-relaxed text-subtle">
         Bài thi đã được lưu an toàn. Giữ trang này mở để xem kết quả ngay khi chấm xong.
       </p>
     </Card>

@@ -1,7 +1,7 @@
 ---
 phase: 1
 title: "Phase 1: Đơn giản hóa ScoringProgress và xác minh TDD + POT"
-status: pending
+status: done
 priority: P2
 effort: "1h"
 dependencies: []

@@ -1,7 +1,7 @@
 ---
 title: "Simplify scoring loading card to generic status message"
 description: "Remove background job step list and internal queue wording from ScoringProgress, showing a centered generic grading notice instead."
-status: pending
+status: completed
 priority: P2
 effort: 1h
 issue: 173
