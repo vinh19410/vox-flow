@@ -2,7 +2,7 @@ import type { QuotaStatus } from "@vox-flow/api/quota/quota";
 import { ChevronRight, Coins } from "lucide-react";
 
 import { useApp } from "@/features/app-state/types";
-import { formatExpiryShort } from "@/features/billing/plan-utils";
+import { formatExpiryFull } from "@/features/billing/plan-utils";
 import { useQuotaStatus } from "@/features/select/use-quota-status";
 import { cx } from "@/lib/cx";
 
@@ -65,7 +65,7 @@ export function deriveCreditSummary(status: QuotaStatus): CreditSummary {
     const percent = computePercent(remaining, total);
     const isLow = remaining < 3;
     const tone: CreditBalanceTone = isLow ? "warn" : "good";
-    const subtext = `Hết hạn ${formatExpiryShort(sub.expiresAtMs)}`;
+    const subtext = `Hết hạn ${formatExpiryFull(sub.expiresAtMs)}`;
     const ctaLabel = isLow ? "Mua thêm" : null;
 
     return {

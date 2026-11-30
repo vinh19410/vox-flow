@@ -390,7 +390,9 @@ describe("Select & Forecast quota transparency and gating", () => {
       }),
     );
 
-    expect(screen.getByTestId("quota-banner").textContent).toContain("Gói 7 ngày · Còn 45/48 credit · hết hạn");
+    expect(screen.getByTestId("quota-banner").textContent).toContain(
+      "Gói 7 ngày · Còn 45/48 credit · hết hạn 21/11/2026",
+    );
     expect(screen.getByTestId("quota-banner").textContent).not.toMatch(/trần ngày|trần hệ thống/i);
     expect(screen.queryByText(/Câu hỏi lấy từ ngân hàng đề quý này/i)).toBeNull();
     expect(screen.queryByText("Không giới hạn")).toBeNull();

@@ -128,23 +128,17 @@ describe("results, review, scoring, and billing data", () => {
     const weekPlan = PLANS.find((p) => p.id === "week")!;
     const monthPlan = PLANS.find((p) => p.id === "month")!;
 
-    expect(planUntil(packPlan, "2026-12-01")).toBe("Không hết hạn · 3 lượt");
-    expect(planUntil(examPlan, "2026-12-15")).toBe(
-      new Date("2026-12-15").toLocaleDateString("vi-VN"),
-    );
-
     vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-30T08:00:00Z"));
+
+    expect(planUntil(packPlan, "2026-12-01")).toBe("Không hết hạn · 3 lượt");
+    expect(planUntil(examPlan, "2026-12-15")).toBe("15/12/2026");
+
     vi.setSystemTime(new Date("2026-05-01T08:00:00Z"));
 
-    const expectedPlusDays = (days: number) => {
-      const d = new Date();
-      d.setDate(d.getDate() + days);
-      return d.toLocaleDateString("vi-VN");
-    };
-
-    expect(planUntil(weekPlan, null)).toBe(expectedPlusDays(7));
-    expect(planUntil(monthPlan, null)).toBe(expectedPlusDays(30));
-    expect(planUntil(examPlan, null)).toBe(expectedPlusDays(60));
+    expect(planUntil(weekPlan, null)).toBe("08/05/2026");
+    expect(planUntil(monthPlan, null)).toBe("31/05/2026");
+    expect(planUntil(examPlan, null)).toBe("30/06/2026");
   });
 });
 

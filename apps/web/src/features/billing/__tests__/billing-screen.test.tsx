@@ -104,7 +104,8 @@ describe("BillingScreen credit terminology", () => {
       }),
     });
 
-    expect(screen.getByText(/Còn 45\/48 credit · hết hạn/)).toBeTruthy();
+    expect(screen.getByText("Còn 45/48 credit · hết hạn 07/12/2026")).toBeTruthy();
+    expect(screen.getByText(/Hiệu lực đến hết 07\/12\/2026/)).toBeTruthy();
     expect(screen.queryByText(/điểm thi|điểm gói/i)).toBeNull();
   });
 
@@ -137,8 +138,31 @@ describe("BillingScreen credit terminology", () => {
 
     expect(screen.getByText("Đã dùng hết credit gói")).toBeTruthy();
     expect(
-      screen.getByText(/Đã dùng hết credit gói, đang dùng mức miễn phí \(2\/3 credit hôm nay\)\./),
+      screen.getByText(
+        /Đã dùng hết credit gói, đang dùng mức miễn phí \(2\/3 credit hôm nay\)\. Vẫn mở chi tiết mọi bài tới 07\/12\/2026\./,
+      ),
     ).toBeTruthy();
+  });
+
+  it("renders payment receipt date in DD/MM/YYYY format", () => {
+    renderBillingScreen({
+      billingStatus: { subscription: null, detailCredits: 0 },
+      quotaStatus: makeQuotaStatus({ remainingPoints: 3 }),
+      orders: [
+        {
+          id: "ord-1",
+          planId: "week",
+          planName: "7 ngày",
+          amountVnd: 99_000,
+          transferCode: "VF12345",
+          sepayId: 9001,
+          paidAt: Date.UTC(2026, 11, 7, 10, 0, 0),
+          createdAt: Date.UTC(2026, 11, 7, 9, 55, 0),
+        },
+      ],
+    });
+
+    expect(screen.getByText("07/12/2026")).toBeTruthy();
   });
 
   it("preserves 'lượt mở chi tiết' while displaying credit daily allowance for pack holders", () => {

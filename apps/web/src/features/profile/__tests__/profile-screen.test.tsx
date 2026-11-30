@@ -460,7 +460,7 @@ describe("ProfileScreen component", () => {
     });
 
     const { unmount } = renderProfile();
-    expect(screen.getByText(/Còn 45\/48 credit · hết hạn/)).toBeTruthy();
+    expect(screen.getByText(/Còn 45\/48 credit · hết hạn 07\/12\/2026\./)).toBeTruthy();
     expect(screen.getByText("Band điểm mục tiêu")).toBeTruthy();
     unmount();
 

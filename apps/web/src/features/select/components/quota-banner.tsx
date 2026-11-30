@@ -2,7 +2,7 @@ import { AlertCircle, Clock, Crown, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ds/button";
 import { useApp } from "@/features/app-state/types";
-import { formatExpiryShort } from "@/features/billing/plan-utils";
+import { formatExpiryFull } from "@/features/billing/plan-utils";
 import { cx } from "@/lib/cx";
 
 import { GLOBAL_CAP_NEUTRAL_MESSAGE, useQuotaStatus } from "../use-quota-status";
@@ -33,9 +33,9 @@ export function QuotaBanner({ className }: QuotaBannerProps) {
         )}
       >
         <div className="flex items-center gap-2 font-semibold">
-          <Crown size={16} />
+          <Crown size={16} className="shrink-0" />
           <span>
-            Gói {sub.planName} · Còn {sub.pointsRemaining}/{sub.planPointsTotal} credit · hết hạn {formatExpiryShort(sub.expiresAtMs)}
+            Gói {sub.planName} · Còn {sub.pointsRemaining}/{sub.planPointsTotal} credit · hết hạn {formatExpiryFull(sub.expiresAtMs)}
           </span>
         </div>
         {sub.pointsRemaining < 3 && status.globalCapReached && (
