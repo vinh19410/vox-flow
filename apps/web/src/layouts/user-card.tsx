@@ -4,8 +4,9 @@ import { useApp } from "@/features/app-state/types";
 import { useBillingStatus } from "@/features/billing/use-billing-status";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { authClient } from "@/lib/auth-client";
+import { cx } from "@/lib/cx";
 
-export function UserCard() {
+export function UserCard({ className = "mt-auto" }: { className?: string } = {}) {
   const { s, go } = useApp();
   const billing = useBillingStatus();
   const activeSub = billing.status?.subscription ?? null;
@@ -17,7 +18,7 @@ export function UserCard() {
   const avatarUrl = session?.user?.image;
 
   return (
-    <div className="mt-auto rounded-2xl border border-line bg-white p-4 transition-colors hover:border-ink/20">
+    <div className={cx("rounded-2xl border border-line bg-white p-4 transition-colors hover:border-ink/20", className)}>
       <div className="flex items-center gap-3">
         <button
           type="button"
