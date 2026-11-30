@@ -1,3 +1,5 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { QuotaStatus } from "@vox-flow/api/quota/quota";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -7,6 +9,7 @@ import { createInitialState } from "@/features/app-state/initial-state";
 import { AppCtx } from "@/features/app-state/types";
 import type { AppCtxValue, AppState } from "@/features/app-state/types";
 import { authClient } from "@/lib/auth-client";
+import { trpc } from "@/utils/trpc";
 
 import { BottomNav } from "../bottom-nav";
 
@@ -197,5 +200,81 @@ describe("BottomNav component", () => {
     const img = screen.getByRole("img", { name: "Ảnh Đại Diện" });
     expect(img).toBeTruthy();
     expect(img.getAttribute("src")).toBe("https://example.com/avatar.png");
+  });
+
+  it("renders HeaderCreditBadge in mobile header when quota status is loaded and navigates to billing on click", () => {
+    const qc = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const quotaStatus: QuotaStatus = {
+      entitlement: "paid",
+      subscription: {
+        planId: "week",
+        planName: "7 ngày",
+        pointsRemaining: 45,
+        planPointsTotal: 48,
+        expiresAtMs: Date.UTC(2026, 11, 7, 10, 0, 0),
+      },
+      usingFreeFallback: false,
+      dailyLimit: 3,
+      usedPoints: 0,
+      remainingPoints: 3,
+      globalCapReached: false,
+      globalRemainingCanAfford: {
+        full: true,
+        part: true,
+        forecastP1: true,
+        forecastP23: true,
+        singleQuestion: true,
+        retake: true,
+      },
+      resetAtMs: Date.UTC(2026, 10, 30, 17, 0, 0),
+      costs: {
+        full: 3,
+        part: 1,
+        forecastP1: 1,
+        forecastP23: 2,
+        singleQuestion: 1,
+        firstRetake: 0,
+        extraRetake: 1,
+      },
+    };
+    qc.setQueryData(trpc.quota.status.queryKey(), quotaStatus, { updatedAt: Date.now() });
+
+    const go = vi.fn();
+    function Provider({ children }: { children: ReactNode }) {
+      const [s, setS] = useState<AppState>(() => createInitialState());
+      const value: AppCtxValue = {
+        s,
+        set: (u) => {
+          setS((prev) => ({ ...prev, ...(typeof u === "function" ? u(prev) : u) }));
+        },
+        paywallOpen: false,
+        openPaywall: vi.fn(),
+        closePaywall: vi.fn(),
+        toastMsg: null,
+        toast: vi.fn(),
+        lastUnpersistedAttempt: null,
+        setLastUnpersistedAttempt: vi.fn(),
+        pendingSubmission: false,
+        setPendingSubmission: vi.fn(),
+        go,
+        goResult: vi.fn(),
+      };
+      return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
+    }
+
+    render(
+      <QueryClientProvider client={qc}>
+        <Provider>
+          <BottomNav />
+        </Provider>
+      </QueryClientProvider>,
+    );
+
+    const badge = screen.getByTestId("header-credit-badge");
+    expect(badge.textContent).toContain("45/48 credit");
+    fireEvent.click(badge);
+    expect(go).toHaveBeenCalledWith("billing");
   });
 });

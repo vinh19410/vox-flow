@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 
 import { Logo } from "@/components/ds/logo";
 
+import { SidebarCreditSection } from "./credit-balance";
 import { NAV_ITEMS, resolveActiveNav } from "./nav-items";
 import { UserCard } from "./user-card";
 
@@ -10,7 +11,7 @@ export function Sidebar() {
   const active = resolveActiveNav(pathname);
 
   return (
-    <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-paper px-4 py-6 lg:flex">
+    <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto border-r border-line bg-paper px-4 py-6 lg:flex">
       <div className="px-2">
         <Logo />
       </div>
@@ -30,7 +31,10 @@ export function Sidebar() {
           </Link>
         ))}
       </nav>
-      <UserCard />
+      <div className="mt-auto flex flex-col gap-3 pt-4">
+        <SidebarCreditSection />
+        <UserCard className="" />
+      </div>
     </aside>
   );
 }
